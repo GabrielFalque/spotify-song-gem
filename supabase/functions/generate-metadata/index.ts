@@ -64,13 +64,19 @@ serve(async (req) => {
     }
 
     console.log(`Total songs fetched: ${allTracks.length}`);
+    
+    // Select 10 random songs from all tracks
+    const shuffled = [...allTracks].sort(() => Math.random() - 0.5);
+    const selectedTracks = shuffled.slice(0, Math.min(10, allTracks.length));
+    
+    console.log(`Processing ${selectedTracks.length} randomly selected songs...`);
     console.log('Searching for YouTube videos...');
 
     // Build CSV
     const csvRows = ['Artist,Title,Album,Release Date,Duration (s),Spotify URL,YouTube URL'];
 
-    for (let i = 0; i < allTracks.length; i++) {
-      const item = allTracks[i];
+    for (let i = 0; i < selectedTracks.length; i++) {
+      const item = selectedTracks[i];
       const track = item.track;
       const artist = track.artists.map(a => a.name).join(', ');
       const title = track.name;
@@ -117,7 +123,7 @@ serve(async (req) => {
       ].join(','));
 
       if ((i + 1) % 10 === 0) {
-        console.log(`Processed ${i + 1}/${allTracks.length} songs...`);
+        console.log(`Processed ${i + 1}/${selectedTracks.length} songs...`);
       }
     }
 
@@ -128,7 +134,7 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({ 
         csv: csvContent,
-        totalSongs: allTracks.length,
+        totalSongs: selectedTracks.length,
       }),
       { 
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
