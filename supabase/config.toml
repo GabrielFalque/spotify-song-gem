@@ -1,1 +1,10 @@
 project_id = "ozsuppttaqnmfqzkyprl"
+
+[functions.spotify-auth]
+verify_jwt = false
+
+[functions.generate-metadata]
+verify_jwt = false
+
+[functions.get-spotify-client-id]
+verify_jwt = false
